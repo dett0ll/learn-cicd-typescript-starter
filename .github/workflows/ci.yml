@@ -1,22 +1,23 @@
-name: ci
+name: ci #workflow name
 
-on:
-  pull_request:
+on:  #workflow trigger
+  pull_request:   #whenever pull request is created or updated to merge into main branch
     branches: [main]
 
-jobs:
-  tests:
-    name: Tests
-    runs-on: ubuntu-latest
+jobs: #required keyword. You can put one job under it or multiple
+  tests: #jobId. it can have any name
+    name: Tests #name of tests
+    runs-on: ubuntu-latest #spins fresh temp cloud vm running latest ubuntu to run code
 
-    steps:
-      - name: Check out code
-        uses: actions/checkout@v6
+    steps: #inside that ubuntu github will run these teps in order
+      - name: Check out code #readable label
+        uses: actions/checkout@v6  #automatically copies code from pull request onto ubuntu
 
       - name: Set up Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v5 #uses is pre build github action. install nodejs v 22 on ubuntu
         with:
           node-version: 22
 
-      - name: Force Failure
-        run: node --version
+      - name: Install dependencies
+        run: npm ci #clean install so that it tests exact same code that is present locally
+      - run: npm run test -- --coverage
