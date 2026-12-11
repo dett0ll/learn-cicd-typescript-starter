@@ -19,4 +19,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm run build 
+        run: npm ci
+    
+      - name: Build
+        run: npm run build   
